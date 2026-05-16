@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopaholic - Project Documentation</title>
+    <!-- Include Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --card-bg: #1e293b;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid #334155;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            border: 1px solid #334155;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        
+        .large-chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #0f172a;
+            border-top: 1px solid #334155;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Shopaholic</h1>
+        <p class="subtitle">A premium, high-performance e-commerce fashion storefront built with React, Vite, and Framer Motion.</p>
+    </header>
+
+    <main>
+        <section class="section">
+            <h2>Project Overview</h2>
+            <div class="card" style="margin-bottom: 2rem;">
+                <p>Shopaholic is designed to deliver a cinematic, luxury brand experience. Modeled after top-tier fashion websites, it offers a seamless shopping flow, dynamic routing, and highly engaging micro-animations that elevate the user experience. The application focuses on performant rendering and elegant state management to handle shopping cart functionalities without degrading UI responsiveness.</p>
+            </div>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Core Features</h3>
+                    <ul>
+                        <li>Responsive, Mobile-First Design</li>
+                        <li>Cinematic page transitions (Framer Motion)</li>
+                        <li>Global Cart Context Management</li>
+                        <li>Dynamic Product Routing (React Router)</li>
+                        <li>Premium UI Aesthetics (Tailwind CSS)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Technology Stack</h3>
+                    <ul>
+                        <li><strong>Frontend:</strong> React 18</li>
+                        <li><strong>Build Tool:</strong> Vite</li>
+                        <li><strong>Styling:</strong> Tailwind CSS</li>
+                        <li><strong>Animations:</strong> Framer Motion</li>
+                        <li><strong>Icons:</strong> Lucide React</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Architecture & Metrics</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Tech Stack Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="techStackChart"></canvas>
+                    </div>
+                    <p style="text-align: center; margin-top: 1rem; color: #94a3b8; font-size: 0.9rem;">Estimated codebase composition by technology.</p>
+                </div>
+                <div class="card">
+                    <h3>Performance Scores (Lighthouse)</h3>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                    <p style="text-align: center; margin-top: 1rem; color: #94a3b8; font-size: 0.9rem;">Target audit metrics for the production build.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2>Component Complexity</h2>
+            <div class="card">
+                <div class="large-chart-container">
+                    <canvas id="complexityChart"></canvas>
+                </div>
+                <p style="text-align: center; margin-top: 1rem; color: #94a3b8;">Relative logic and rendering complexity across major application modules.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Shopaholic Project. Developed as a premium e-commerce prototype.</p>
+    </footer>
+
+    <script>
+        // Tech Stack Chart (Doughnut)
+        const ctxTech = document.getElementById('techStackChart').getContext('2d');
+        new Chart(ctxTech, {
+            type: 'doughnut',
+            data: {
+                labels: ['React / JSX', 'Tailwind CSS', 'Framer Motion', 'React Router'],
+                datasets: [{
+                    data: [45, 30, 15, 10],
+                    backgroundColor: [
+                        'rgba(56, 189, 248, 0.8)',
+                        'rgba(52, 211, 153, 0.8)',
+                        'rgba(244, 114, 182, 0.8)',
+                        'rgba(250, 204, 21, 0.8)'
+                    ],
+                    borderColor: '#1e293b',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#f8fafc' }
+                    }
+                }
+            }
+        });
+
+        // Performance Chart (Bar)
+        const ctxPerf = document.getElementById('performanceChart').getContext('2d');
+        new Chart(ctxPerf, {
+            type: 'bar',
+            data: {
+                labels: ['Performance', 'Accessibility', 'Best Practices', 'SEO'],
+                datasets: [{
+                    label: 'Score (out of 100)',
+                    data: [98, 100, 96, 100],
+                    backgroundColor: 'rgba(129, 140, 248, 0.8)',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: { color: '#334155' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#94a3b8' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // Complexity Chart (Radar)
+        const ctxComp = document.getElementById('complexityChart').getContext('2d');
+        new Chart(ctxComp, {
+            type: 'radar',
+            data: {
+                labels: ['Routing', 'State Mgt (Cart)', 'Animations', 'UI Components', 'Data Fetching', 'Form Validation'],
+                datasets: [{
+                    label: 'Complexity Level',
+                    data: [4, 8, 9, 7, 3, 5],
+                    backgroundColor: 'rgba(56, 189, 248, 0.2)',
+                    borderColor: 'rgba(56, 189, 248, 1)',
+                    pointBackgroundColor: 'rgba(56, 189, 248, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(56, 189, 248, 1)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: '#334155' },
+                        grid: { color: '#334155' },
+                        pointLabels: { color: '#f8fafc', font: { size: 12 } },
+                        ticks: { display: false, max: 10 }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
